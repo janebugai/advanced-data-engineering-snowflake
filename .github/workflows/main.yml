@@ -54,11 +54,5 @@ jobs:
         run: snow git fetch -x course_repo.public.advanced_data_engineering_snowflake
 
       # Deploy templates to the data environment -
-      - name: Deploy templates to data environment
-        run: |
-          # Export TARGET_BRANCH for use in this step
-          echo "Using branch: ${GITHUB_REF_NAME}"
-          snow git execute -x @advanced_data_engineering_snowflake/branches/${GITHUB_REF_NAME}/module-1/hamburg_weather/pipeline/data/ \
-          -D "env='${{env.DEPLOY_ENV }}'" \
-          --database=COURSE_REPO \
-          --schema=PUBLIC
+      - name: Verify Snowflake connection
+        run: snow connection test -x
